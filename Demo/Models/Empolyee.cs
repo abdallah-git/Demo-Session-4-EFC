@@ -1,0 +1,58 @@
+﻿using System;
+using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
+using System.Linq;
+using System.Net;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace Demo.Models
+{
+    internal class Empolyee
+    {
+
+
+        [Key]
+        public int EmpID { get; set; }
+
+
+
+        public string? Empname { get; set; }
+
+        public decimal Salary { get; set; }
+
+
+        public int Age { get; set; }
+
+
+        public string phonenumber { get; set; }
+
+
+
+        public string ? password { get; set; }
+
+
+        public string Email { get; set; }
+
+
+        [InverseProperty(nameof(Department.Manager))]
+
+
+        public Department managedepartment { get; set; }
+
+
+      
+
+
+        [ForeignKey(nameof(empoloyeedepartment))]
+        public int foreignkey { get; set; }
+
+        [InverseProperty(nameof(Department.Empolyees))]
+        public Department empoloyeedepartment { get; set; } = null!;
+
+
+
+
+    }
+}
